@@ -38,8 +38,8 @@ export function HeroArchitectureDiagram({
       className="relative rounded-2xl border border-white/10 bg-[#101217]/90 p-3.5 sm:p-4 overflow-hidden"
     >
       {/* Top Technical Schematic Bar */}
-      <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-white/10 text-[11px] font-mono">
-        <span className="text-neutral-400 uppercase tracking-wider truncate">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pb-2.5 border-b border-white/10 text-[11px] font-mono">
+        <span className="text-neutral-400 uppercase tracking-wider min-w-0 break-words">
           System Architecture · Blueprint
         </span>
         <span className="text-[#E84A1A] tabular-nums shrink-0">
