@@ -215,12 +215,18 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-white text-[#141518] overflow-x-hidden">
+      <a href="#main-content" className="hmart-skip-link">
+        Skip to content
+      </a>
       <Header
         onNavigateSection={handleNavigateSection}
         forceSolid={Boolean(activeOverlay)}
       />
 
-      <main className={activeOverlay ? 'flex-1 flex flex-col pt-16' : 'flex-1 flex flex-col'}>
+      <main
+        id="main-content"
+        className={activeOverlay ? 'flex-1 flex flex-col pt-16' : 'flex-1 flex flex-col'}
+      >
         {activePolicy ? (
           <Suspense
             fallback={
