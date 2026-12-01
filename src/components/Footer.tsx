@@ -97,17 +97,8 @@ export function Footer({
             </p>
 
             <div className="pt-1 space-y-1.5 text-xs">
-              <p className="text-neutral-400 font-mono">Official Domains &amp; Inquiries</p>
+              <p className="text-neutral-400 font-mono">Inquiries &amp; Urgent Matters</p>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <a
-                  href={COMPANY.websiteUrl}
-                  className="font-mono text-neutral-300 hover:text-[#E84A1A] transition-colors"
-                >
-                  {COMPANY.domain}
-                </a>
-                <span className="text-neutral-600" aria-hidden="true">
-                  ·
-                </span>
                 <a
                   href={`mailto:${COMPANY.contactEmailMailto}`}
                   className="font-mono font-semibold text-white hover:text-[#E84A1A] transition-colors"
