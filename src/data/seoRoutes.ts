@@ -334,7 +334,7 @@ export function getSeoMetadataForRoute(route: ResolvedRoute): RouteSeoMetadata {
       description:
         'The requested page could not be found on H Mart Traders Limited. Return to the homepage or explore our software engineering guides.',
       canonicalUrl: `${CANONICAL_ORIGIN}/`,
-      robots: 'noindex, nofollow',
+      robots: 'noindex, follow',
       ogType: 'website',
       jsonLd: [ORGANIZATION_NODE, WEBSITE_NODE],
     };
