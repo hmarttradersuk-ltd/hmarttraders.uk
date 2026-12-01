@@ -1,0 +1,7 @@
+# Local development secrets for `wrangler pages dev` (copy to .dev.vars, never commit .dev.vars)
+# Resend API key (Dashboard > API Keys). Required for real email delivery.
+RESEND_API_KEY=
+# Verified sender on your Resend domain, e.g. "H Mart Traders <inquiry@hmarttraders.uk>"
+CONTACT_FROM_EMAIL=
+# Destination inbox for inquiries (defaults to hmarttraders.uk@gmail.com if omitted)
+CONTACT_TO_EMAIL=hmarttraders.uk@gmail.com

@@ -47,6 +47,9 @@ export function ConsultationSection() {
     Partial<Record<'fullName' | 'companyName' | 'email' | 'selectedTypes' | 'brief', string>>
   >({});
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [website, setWebsite] = useState('');
 
   const toggleProjectType = (type: string) => {
     setForm((prev) => {
@@ -81,17 +84,56 @@ export function ConsultationSection() {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitError(null);
     if (!validate()) return;
-    const referenceCode = `HMT-${String(Date.now()).slice(-6)}`;
-    setSubmittedRef(referenceCode);
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          fullName: form.fullName,
+          companyName: form.companyName,
+          designation: form.designation,
+          email: form.email,
+          selectedTypes: form.selectedTypes,
+          budget: form.budget,
+          brief: form.brief,
+          website,
+        }),
+      });
+      let payload: { ok?: boolean; ref?: string; error?: string } = {};
+      try {
+        payload = (await response.json()) as typeof payload;
+      } catch {
+        payload = {};
+      }
+      if (!response.ok || !payload.ok) {
+        setSubmitError(
+          payload.error ||
+            'We could not send your message right now. Please email us directly at inquiry@hmarttraders.uk.',
+        );
+        return;
+      }
+      setSubmittedRef(payload.ref || `HMT-${String(Date.now()).slice(-6)}`);
+    } catch {
+      setSubmitError(
+        'Network error — we could not send your message. Please check your connection and try again, or email inquiry@hmarttraders.uk.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setForm(INITIAL_FORM);
     setErrors({});
     setSubmittedRef(null);
+    setSubmitError(null);
+    setWebsite('');
   };
 
   return (
@@ -386,6 +428,28 @@ export function ConsultationSection() {
                   </div>
                 </div>
 
+                {/* Honeypot (hidden from users, traps bots) */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Leave this field empty</label>
+                  <input
+                    id="contact-website"
+                    type="text"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
+                {submitError && (
+                  <p
+                    role="alert"
+                    className="text-sm text-[#FF7A59] bg-[#2A1512] border border-[#7A2E1E] rounded-lg px-4 py-3"
+                  >
+                    {submitError}
+                  </p>
+                )}
+
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <p className="text-xs text-neutral-400">
                     Direct email:{' '}
@@ -398,9 +462,10 @@ export function ConsultationSection() {
                   </p>
                   <button
                     type="submit"
-                    className="px-8 py-3.5 text-sm font-semibold text-white bg-[#E84A1A] hover:bg-[#D03E12] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    disabled={submitting}
+                    className="px-8 py-3.5 text-sm font-semibold text-white bg-[#E84A1A] hover:bg-[#D03E12] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Submit
+                    {submitting ? 'Sending…' : 'Submit'}
                   </button>
                 </div>
               </form>
