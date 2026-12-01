@@ -97,9 +97,14 @@ export function Footer({
             </p>
 
             <div className="pt-1 space-y-1.5 text-xs">
-              <p className="text-neutral-400 font-mono">Official Domain &amp; Inquiries</p>
+              <p className="text-neutral-400 font-mono">Official Domains &amp; Inquiries</p>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="font-mono text-neutral-300">{COMPANY.domain}</span>
+                <a
+                  href={COMPANY.websiteUrl}
+                  className="font-mono text-neutral-300 hover:text-[#E84A1A] transition-colors"
+                >
+                  {COMPANY.domain}
+                </a>
                 <span className="text-neutral-600" aria-hidden="true">
                   ·
                 </span>
@@ -109,12 +114,21 @@ export function Footer({
                 >
                   {COMPANY.contactEmail}
                 </a>
+                <span className="text-neutral-600" aria-hidden="true">
+                  ·
+                </span>
+                <a
+                  href={`tel:${COMPANY.contactPhoneTel}`}
+                  className="font-mono font-semibold text-white hover:text-[#E84A1A] transition-colors"
+                >
+                  {COMPANY.contactPhone}
+                </a>
               </div>
             </div>
           </div>
 
-          {/* Column 2: Services & Capabilities (Dedicated Guides) + Services Tracks (Live Previews) */}
-          <div className="lg:col-span-3 space-y-3.5">
+          {/* Column 1: Services & Capabilities (Dedicated Guides) */}
+          <div className="lg:col-span-2 space-y-3.5">
             <p className="font-display text-xs font-semibold tracking-wide text-white">
               Services &amp; Capabilities
             </p>
@@ -134,31 +148,55 @@ export function Footer({
                 </li>
               ))}
             </ul>
-
-            <div className="mt-7 pt-5 border-t border-neutral-800/80 space-y-3">
-              <p className="font-display text-xs font-semibold tracking-wide text-white">
-                Services Tracks
-              </p>
-              <ul className="grid grid-cols-1 gap-2 text-xs text-neutral-400">
-                {SORTED_SERVICE_TRACKS.map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={`/#preview-${item.id}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onSelectService(item.id);
-                      }}
-                      className="hover:text-[#E84A1A] transition-colors"
-                    >
-                      {item.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
-          {/* Column 3: Company Navigation (exact order: FAQs -> About Us -> Our Journey -> Engineering Process -> Contact & Consultation) */}
+          {/* Column 2: Services Tracks (Live Previews) */}
+          <div className="lg:col-span-2 space-y-3.5">
+            <p className="font-display text-xs font-semibold tracking-wide text-white">
+              Services Tracks
+            </p>
+            <ul className="grid grid-cols-1 gap-2 text-xs text-neutral-400">
+              {SORTED_SERVICE_TRACKS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`/#preview-${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectService(item.id);
+                    }}
+                    className="hover:text-[#E84A1A] transition-colors"
+                  >
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Legal & Policies (ordered short-to-long) */}
+          <div className="lg:col-span-2 space-y-3.5">
+            <p className="font-display text-xs font-semibold tracking-wide text-white">
+              Legal &amp; Policies
+            </p>
+            <ul className="space-y-2.5 text-sm text-neutral-400">
+              {SORTED_LEGAL_DOCUMENTS.map((doc) => (
+                <li key={doc.id}>
+                  <a
+                    href={getPolicyPath(doc.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectPolicy(doc.id);
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    {doc.navLabel}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Company Navigation (exact order: FAQs -> About Us -> Our Journey -> Engineering Process -> Contact & Consultation) */}
           <div className="lg:col-span-2 space-y-3.5">
             <p className="font-display text-xs font-semibold tracking-wide text-white">Company</p>
             <ul className="space-y-2.5 text-sm text-neutral-400">
@@ -181,29 +219,6 @@ export function Footer({
                     className="hover:text-white transition-colors"
                   >
                     {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 4: Legal & Policies (ordered short-to-long) */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <p className="font-display text-xs font-semibold tracking-wide text-white">
-              Legal &amp; Policies
-            </p>
-            <ul className="space-y-2.5 text-sm text-neutral-400">
-              {SORTED_LEGAL_DOCUMENTS.map((doc) => (
-                <li key={doc.id}>
-                  <a
-                    href={getPolicyPath(doc.id)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onSelectPolicy(doc.id);
-                    }}
-                    className="hover:text-white transition-colors"
-                  >
-                    {doc.navLabel}
                   </a>
                 </li>
               ))}

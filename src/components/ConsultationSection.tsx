@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Clock, Globe2, Mail } from 'lucide-react';
+import { CheckCircle2, Clock, Globe2, Mail, Phone } from 'lucide-react';
 import { COMPANY } from '../data/company';
 import { ScrollReveal, SectionScrollZoom, SkewUpReveal } from './ScrollMotion';
 
@@ -138,6 +138,25 @@ export function ConsultationSection() {
                   </a>
                   <p className="text-neutral-400 text-xs mt-1">
                     For project quotes, consultations, and ongoing client support.
+                  </p>
+                </div>
+              </div>
+
+              {/* Official Contact Phone — Urgent Enquiries */}
+              <div className="py-5 flex items-start gap-3.5">
+                <Phone className="w-4 h-4 text-[#E84A1A] shrink-0 mt-1" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-white">Phone — Urgent Enquiries</p>
+                  <a
+                    href={`tel:${COMPANY.contactPhoneTel}`}
+                    className="font-mono text-[#E84A1A] hover:text-white transition-colors mt-1 inline-block font-semibold"
+                  >
+                    {COMPANY.contactPhone}
+                  </a>
+                  <p className="text-neutral-400 text-xs mt-1 leading-relaxed">
+                    Telephone support is reserved for urgent matters that genuinely require immediate
+                    attention. For general enquiries, project discussions, quotations and ongoing
+                    support, please contact us by email. Our team will respond as soon as possible.
                   </p>
                 </div>
               </div>
