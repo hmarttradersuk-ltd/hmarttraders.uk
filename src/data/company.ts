@@ -16,6 +16,13 @@ export const COMPANY = {
   contactEmailMailto: 'hmarttraders.uk@gmail.com',
   contactPhone: '+44 7870 990449',
   contactPhoneTel: '+447870990449',
+  companyNumber: '14199456',
+  companyType: 'Private Limited Company',
+  incorporationDate: '2022-06-27',
+  registeredOffice: '414 Barking Road, London, England, E13 8HJ',
+  registeredCountry: 'GB',
+  sicCode: '47910',
+  sicDescription: 'Retail sale via mail order houses or via Internet',
 } as const;
 
 export interface CoreOfferingPillar {

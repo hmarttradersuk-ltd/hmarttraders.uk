@@ -30,9 +30,9 @@ export function AboutSection() {
             <div className="mt-8 pt-6 border-t border-neutral-300 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-neutral-600">
               <span className="font-semibold text-[#141518]">{COMPANY.name}</span>
               <span aria-hidden="true">·</span>
-              <span>UK Limited Company</span>
+              <span>Company No. {COMPANY.companyNumber}</span>
               <span aria-hidden="true">·</span>
-              <span>{COMPANY.domain}</span>
+              <span>Official Website: {COMPANY.domain}</span>
             </div>
           </div>
 

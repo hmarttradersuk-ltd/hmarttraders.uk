@@ -235,7 +235,15 @@ export function Footer({
             <span className="hidden sm:inline text-neutral-600" aria-hidden="true">
               ·
             </span>
-            <span className="font-mono text-neutral-400">UK Limited Company</span>
+            <span className="font-mono text-neutral-400">
+              Company No. {COMPANY.companyNumber}
+            </span>
+            <span className="hidden sm:inline text-neutral-600" aria-hidden="true">
+              ·
+            </span>
+            <span className="font-mono text-neutral-400">
+              Official Website: {COMPANY.domain}
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
