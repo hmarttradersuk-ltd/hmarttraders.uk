@@ -14,6 +14,8 @@ export const COMPANY = {
   websiteUrl: 'https://hmarttraders.uk',
   contactEmail: 'inquiry@hmarttraders.uk',
   contactEmailMailto: 'hmarttraders.uk@gmail.com',
+  contactPhone: '+44 7870 990449',
+  contactPhoneTel: '+447870990449',
 } as const;
 
 export interface CoreOfferingPillar {

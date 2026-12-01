@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Clock, Globe2, Mail } from 'lucide-react';
+import { CheckCircle2, Clock, Globe2, Mail, Phone } from 'lucide-react';
 import { COMPANY } from '../data/company';
+import { submitContact } from '../lib/contactSubmit';
 import { ScrollReveal, SectionScrollZoom, SkewUpReveal } from './ScrollMotion';
 
 const PROJECT_TYPES = [
@@ -47,6 +48,9 @@ export function ConsultationSection() {
     Partial<Record<'fullName' | 'companyName' | 'email' | 'selectedTypes' | 'brief', string>>
   >({});
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [website, setWebsite] = useState('');
 
   const toggleProjectType = (type: string) => {
     setForm((prev) => {
@@ -81,17 +85,40 @@ export function ConsultationSection() {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitError(null);
     if (!validate()) return;
-    const referenceCode = `HMT-${String(Date.now()).slice(-6)}`;
-    setSubmittedRef(referenceCode);
+    setSubmitting(true);
+    try {
+      const result = await submitContact({
+        fullName: form.fullName,
+        companyName: form.companyName,
+        designation: form.designation,
+        email: form.email,
+        selectedTypes: form.selectedTypes,
+        budget: form.budget,
+        brief: form.brief,
+        website,
+      });
+      // Only show success after the API confirms the email was accepted.
+      if (result.ok) {
+        setSubmittedRef(result.ref);
+      } else {
+        setSubmitError(result.error);
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setForm(INITIAL_FORM);
     setErrors({});
     setSubmittedRef(null);
+    setSubmitError(null);
+    setWebsite('');
   };
 
   return (
@@ -138,6 +165,25 @@ export function ConsultationSection() {
                   </a>
                   <p className="text-neutral-400 text-xs mt-1">
                     For project quotes, consultations, and ongoing client support.
+                  </p>
+                </div>
+              </div>
+
+              {/* Official Contact Phone — Urgent Enquiries */}
+              <div className="py-5 flex items-start gap-3.5">
+                <Phone className="w-4 h-4 text-[#E84A1A] shrink-0 mt-1" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-white">Phone — Urgent Enquiries</p>
+                  <a
+                    href={`tel:${COMPANY.contactPhoneTel}`}
+                    className="font-mono text-[#E84A1A] hover:text-white transition-colors mt-1 inline-block font-semibold"
+                  >
+                    {COMPANY.contactPhone}
+                  </a>
+                  <p className="text-neutral-400 text-xs mt-1 leading-relaxed">
+                    Telephone support is reserved for urgent matters that genuinely require immediate
+                    attention. For general enquiries, project discussions, quotations and ongoing
+                    support, please contact us by email. Our team will respond as soon as possible.
                   </p>
                 </div>
               </div>
@@ -367,6 +413,28 @@ export function ConsultationSection() {
                   </div>
                 </div>
 
+                {/* Honeypot (hidden from users, traps bots) */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Leave this field empty</label>
+                  <input
+                    id="contact-website"
+                    type="text"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
+                {submitError && (
+                  <p
+                    role="alert"
+                    className="text-sm text-[#FF7A59] bg-[#2A1512] border border-[#7A2E1E] rounded-lg px-4 py-3"
+                  >
+                    {submitError}
+                  </p>
+                )}
+
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <p className="text-xs text-neutral-400">
                     Direct email:{' '}
@@ -379,9 +447,10 @@ export function ConsultationSection() {
                   </p>
                   <button
                     type="submit"
-                    className="px-8 py-3.5 text-sm font-semibold text-white bg-[#E84A1A] hover:bg-[#D03E12] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    disabled={submitting}
+                    className="px-8 py-3.5 text-sm font-semibold text-white bg-[#E84A1A] hover:bg-[#D03E12] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Submit
+                    {submitting ? 'Sending…' : 'Submit'}
                   </button>
                 </div>
               </form>
