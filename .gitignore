@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+*.zip
+.env*
+!.env.example
+
+# Local migration / staging artifacts (never committed)
+_staging/
+_migration_screens/
+
+# Wrangler / Cloudflare local state
+.wrangler/
+.dev.vars

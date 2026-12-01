@@ -1,0 +1,34 @@
+# H Mart Traders Limited
+
+> UK-registered limited company delivering custom software engineering, native and cross-platform mobile applications, commercial digital products, Shopify storefronts, B2B supplier portals, and API automation. Serving customers since 2022.
+
+- Canonical Website: https://hmarttraders.uk/
+- Contact Email: inquiry@hmarttraders.uk
+- Support Hours: Monday - Friday, 09:00 - 18:00 GMT / BST
+
+## Core Services
+
+- Mobile Applications: Custom Swift, Kotlin, and React Native iOS/Android applications for B2B ordering, courier proof-of-delivery, and operational dashboards.
+- Custom Software Development: Modular TypeScript, React, Node.js, and PostgreSQL web platforms and enterprise workflow consoles.
+- Shopify & E-Commerce Solutions: Bespoke Online Store 2.0 Liquid themes, wholesale pricing engines, multi-warehouse inventory sync, and UK VAT billing workflows.
+- Plugins & Integrations: Lightweight WooCommerce/WordPress extensions, REST/GraphQL webhook bridges, and Royal Mail / DPD / Xero integrations.
+- Suppliers B2B Systems & Amazon Software: Centralised trade ordering portals and Amazon Selling Partner API (SP-API) repricing and FBA planning automation.
+- Digital Products: Commercial calculators, inventory ledgers, and utility software suites.
+
+## Engineering & Solution Guides
+
+- [Custom Software Development](https://hmarttraders.uk/guides/software-development): Custom web applications and enterprise business software.
+- [Mobile Application Development](https://hmarttraders.uk/guides/mobile-applications): Native and cross-platform iOS and Android applications.
+- [Shopify & E-Commerce Guide](https://hmarttraders.uk/guides/shopify-ecommerce): Shopify OS 2.0 storefronts and multi-warehouse e-commerce platforms.
+- [Supplier Technology Solutions](https://hmarttraders.uk/guides/supplier-technology): B2B supplier portals, UK courier sync, and Amazon SP-API tooling.
+- [Plugins & Integrations](https://hmarttraders.uk/guides/plugins-integrations): Custom plugins, storefront extensions, and ERP/API bridges.
+- [Digital Products Guide](https://hmarttraders.uk/guides/digital-products): Commercial digital products and operational utility tooling.
+- [Engineering Process](https://hmarttraders.uk/guides/engineering-process): Four-stage discovery, UI/UX prototyping, full-stack sprint delivery, and QA warranty lifecycle.
+
+## Legal & Compliance
+
+- [Privacy Policy](https://hmarttraders.uk/privacy-policy)
+- [Terms and Conditions](https://hmarttraders.uk/terms-and-conditions)
+- [Disclaimer](https://hmarttraders.uk/disclaimer)
+- [Cookie Policy](https://hmarttraders.uk/cookie-policy)
+- [Refund & Service Delivery Policy](https://hmarttraders.uk/refund-policy)

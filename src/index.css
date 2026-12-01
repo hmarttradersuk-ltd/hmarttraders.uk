@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #141518;
+    background-color: #ffffff;
+    scroll-padding-top: 4.5rem;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    color: #ffffff;
+    background-color: #E84A1A;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Standardized editorial skew-up reveal */
+.hmart-skew-item {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) skewX(-4deg);
+  transform-origin: bottom left;
+  transition:
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.hmart-skew-item[data-revealed='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) skewX(0deg);
+}
+
+/* Standardized scroll reveal variants (compositor-only transform + opacity) */
+.hmart-reveal {
+  transition:
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.hmart-reveal-rise {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+
+.hmart-reveal-zoom-in {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale3d(0.95, 0.95, 1);
+}
+
+.hmart-reveal-zoom-out-settle {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale3d(1.035, 1.035, 1);
+}
+
+.hmart-reveal[data-revealed='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+}
+
+/* Capabilities marquee */
+@keyframes hmart-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hmart-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hmart-marquee 34s linear infinite;
+}
+
+.hmart-marquee-track:hover,
+[data-paused='true'] .hmart-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Internal smartphone vertical screen scrolling (never interferes with page scroll) */
+@keyframes hmart-phone-vertical-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.hmart-phone-scroll {
+  animation: hmart-phone-vertical-scroll 18s linear infinite;
+  will-change: transform;
+}
+
+.hmart-phone-scroll-slow {
+  animation: hmart-phone-vertical-scroll 24s linear infinite;
+  will-change: transform;
+}
+
+.hmart-phone-shell:hover .hmart-phone-scroll,
+.hmart-phone-shell:hover .hmart-phone-scroll-slow,
+[data-paused='true'] .hmart-phone-scroll,
+[data-paused='true'] .hmart-phone-scroll-slow {
+  animation-play-state: paused;
+}
+
+/* Video editor playhead & waveform compositor motion */
+@keyframes hmart-playhead-sweep {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(165px, 0, 0);
+  }
+}
+
+@keyframes hmart-studio-playhead-sweep {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(280px, 0, 0);
+  }
+}
+
+@keyframes hmart-wave-pulse {
+  0%, 100% {
+    transform: scaleY(0.42);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.hmart-playhead-sweep {
+  animation: hmart-playhead-sweep 6s linear infinite;
+  will-change: transform;
+}
+
+.hmart-studio-playhead {
+  animation: hmart-studio-playhead-sweep 7s linear infinite;
+  will-change: transform;
+}
+
+.hmart-wave-bar {
+  transform-origin: bottom;
+  animation: hmart-wave-pulse 1.4s ease-in-out infinite;
+}
+
+[data-paused='true'] .hmart-playhead-sweep,
+[data-paused='true'] .hmart-studio-playhead,
+[data-paused='true'] .hmart-wave-bar {
+  animation-play-state: paused;
+}
+
+/* Hero architectural grid & kinetic service-name motion (compositor + SVG) */
+.hmart-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 75% at 58% 42%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 58% 42%, #000 35%, transparent 100%);
+}
+
+@keyframes hmart-kinetic-mask-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 64%, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes hmart-hero-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hmart-svg-flow {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hmart-node-halo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.hmart-kinetic-name {
+  animation: hmart-kinetic-mask-enter 0.64s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity, clip-path;
+}
+
+.hmart-hero-progress-bar {
+  transform-origin: left center;
+  animation: hmart-hero-progress 3.4s linear both;
+  will-change: transform;
+}
+
+.hmart-svg-flow-line {
+  stroke-dasharray: 6 6;
+  animation: hmart-svg-flow 2s linear infinite;
+}
+
+.hmart-node-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hmart-node-halo 2.8s ease-in-out infinite;
+}
+
+[data-paused='true'] .hmart-hero-progress-bar,
+[data-paused='true'] .hmart-svg-flow-line,
+[data-paused='true'] .hmart-node-halo {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hmart-marquee-track,
+  .hmart-phone-scroll,
+  .hmart-phone-scroll-slow,
+  .hmart-playhead-sweep,
+  .hmart-studio-playhead,
+  .hmart-wave-bar,
+  .hmart-kinetic-name,
+  .hmart-hero-progress-bar,
+  .hmart-svg-flow-line,
+  .hmart-node-halo {
+    animation: none !important;
+  }
+
+  .hmart-skew-item,
+  .hmart-reveal,
+  .hmart-kinetic-name {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .hmart-scroll-zoom-frame {
+    transform: none !important;
+    will-change: auto !important;
+  }
+}

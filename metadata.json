@@ -1,0 +1,6 @@
+{
+  "name": "H Mart Traders Limited",
+  "description": "Software & Digital Services agency building custom iOS and Android mobile apps, e-commerce platforms, Shopify stores, B2B supplier systems, and Amazon software.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
