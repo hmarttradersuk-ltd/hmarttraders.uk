@@ -229,7 +229,7 @@ export default function App() {
                 aria-label="Loading legal policy document"
                 className="py-20 bg-white flex-1"
               >
-                <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-6 animate-pulse">
+                <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8 space-y-6 animate-pulse">
                   <div className="h-5 w-40 rounded bg-neutral-200" />
                   <div className="h-10 w-80 rounded bg-neutral-200" />
                   <div className="h-64 w-full rounded-xl bg-neutral-100" />
@@ -251,7 +251,7 @@ export default function App() {
                 aria-label="Loading engineering guide"
                 className="py-20 bg-white flex-1"
               >
-                <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-6 animate-pulse">
+                <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8 space-y-6 animate-pulse">
                   <div className="h-5 w-40 rounded bg-neutral-200" />
                   <div className="h-10 w-80 rounded bg-neutral-200" />
                   <div className="h-64 w-full rounded-xl bg-neutral-100" />
@@ -299,7 +299,7 @@ export default function App() {
               className="py-16 lg:py-20 bg-[#141518] text-white border-t border-neutral-800 overflow-x-clip"
             >
               <SectionScrollZoom>
-                <div className="max-w-7xl mx-auto px-6 lg:px-8">
+                <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-neutral-800">
                   <div>
                     <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#E84A1A]">
@@ -351,7 +351,7 @@ export default function App() {
                   aria-label="Loading mobile application showcase"
                   className="py-20 lg:py-28 border-t border-neutral-200 bg-white"
                 >
-                  <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-8 animate-pulse">
+                  <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8 space-y-8 animate-pulse">
                     <div className="h-4 w-56 rounded bg-neutral-200" />
                     <div className="h-12 w-2/3 max-w-2xl rounded bg-neutral-200" />
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -375,7 +375,7 @@ export default function App() {
                   aria-label="Loading software development showcase"
                   className="py-20 lg:py-28 border-t border-neutral-800 bg-[#141518]"
                 >
-                  <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-8 animate-pulse">
+                  <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8 space-y-8 animate-pulse">
                     <div className="h-4 w-52 rounded bg-neutral-800" />
                     <div className="h-12 w-2/3 max-w-2xl rounded bg-neutral-800" />
                     <div className="h-[584px] rounded-2xl bg-[#1B1D22] border border-neutral-800" />
@@ -395,7 +395,7 @@ export default function App() {
                   aria-label="Loading interactive software previews"
                   className="py-20 lg:py-24 border-t border-neutral-200 bg-white"
                 >
-                  <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-6 animate-pulse">
+                  <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8 space-y-6 animate-pulse">
                     <div className="h-4 w-44 rounded bg-neutral-200" />
                     <div className="h-10 w-2/3 max-w-xl rounded bg-neutral-200" />
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
@@ -421,7 +421,7 @@ export default function App() {
                   aria-label="Loading engineering journey timeline"
                   className="py-20 lg:py-24 border-t border-neutral-800 bg-[#141518]"
                 >
-                  <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-6 animate-pulse">
+                  <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8 space-y-6 animate-pulse">
                     <div className="h-4 w-48 rounded bg-neutral-800" />
                     <div className="h-10 w-2/3 max-w-xl rounded bg-neutral-800" />
                     <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 pt-4">

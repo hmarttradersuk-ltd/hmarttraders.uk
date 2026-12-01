@@ -65,7 +65,7 @@ export function TimelineSection({ onNavigateSection }: TimelineSectionProps) {
       aria-labelledby="journey-heading"
     >
       <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-neutral-800">
           <div className="max-w-3xl">

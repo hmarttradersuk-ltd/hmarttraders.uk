@@ -27,7 +27,7 @@ export function TrustExperienceSection() {
       className="py-10 lg:py-12 bg-[#FAFAFB] text-[#141518] border-t border-neutral-200 overflow-x-clip"
     >
       <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Compact Copy */}
           <div className="lg:col-span-7">

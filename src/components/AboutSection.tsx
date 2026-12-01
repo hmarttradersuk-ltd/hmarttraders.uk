@@ -12,7 +12,7 @@ export function AboutSection() {
   return (
     <section id="about" className="py-20 lg:py-24 border-t border-neutral-200 bg-white overflow-x-clip">
       <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
         {/* Top Editorial Narrative Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-6">
