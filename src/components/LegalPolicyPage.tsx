@@ -81,7 +81,7 @@ export function LegalPolicyPage({
               </p>
               <div className="pt-1">
                 <a
-                  href={`mailto:${COMPANY.contactEmail}`}
+                  href={`mailto:${COMPANY.contactEmailMailto}`}
                   className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#E84A1A] hover:text-[#D03E12] transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

@@ -104,7 +104,7 @@ export function Footer({
                   ·
                 </span>
                 <a
-                  href={`mailto:${COMPANY.contactEmail}`}
+                  href={`mailto:${COMPANY.contactEmailMailto}`}
                   className="font-mono font-semibold text-white hover:text-[#E84A1A] transition-colors"
                 >
                   {COMPANY.contactEmail}

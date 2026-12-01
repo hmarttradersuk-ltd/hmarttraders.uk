@@ -131,7 +131,7 @@ export function ConsultationSection() {
                     Official Email &amp; Client Support
                   </p>
                   <a
-                    href={`mailto:${COMPANY.contactEmail}`}
+                    href={`mailto:${COMPANY.contactEmailMailto}`}
                     className="font-mono text-[#E84A1A] hover:text-white transition-colors mt-1 inline-block font-semibold"
                   >
                     {COMPANY.contactEmail}
@@ -190,7 +190,7 @@ export function ConsultationSection() {
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <a
-                    href={`mailto:${COMPANY.contactEmail}?subject=${encodeURIComponent(
+                    href={`mailto:${COMPANY.contactEmailMailto}?subject=${encodeURIComponent(
                       `Project Inquiry [${submittedRef}] — ${form.companyName}`
                     )}&body=${encodeURIComponent(
                       `Reference: ${submittedRef}\nName: ${form.fullName}\nCompany: ${form.companyName}${
@@ -371,7 +371,7 @@ export function ConsultationSection() {
                   <p className="text-xs text-neutral-400">
                     Direct email:{' '}
                     <a
-                      href={`mailto:${COMPANY.contactEmail}`}
+                      href={`mailto:${COMPANY.contactEmailMailto}`}
                       className="font-mono text-white hover:text-[#E84A1A] transition-colors"
                     >
                       {COMPANY.contactEmail}

@@ -13,6 +13,7 @@ export const COMPANY = {
   domain: 'hmarttraders.uk',
   websiteUrl: 'https://hmarttraders.uk',
   contactEmail: 'inquiry@hmarttraders.uk',
+  contactEmailMailto: 'hmarttraders.uk@gmail.com',
 } as const;
 
 export interface CoreOfferingPillar {
