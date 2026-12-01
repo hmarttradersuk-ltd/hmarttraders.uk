@@ -159,10 +159,24 @@ const ORGANIZATION_NODE = {
   '@type': 'Organization',
   '@id': `${CANONICAL_ORIGIN}/#organization`,
   name: COMPANY.name,
+  legalName: COMPANY.name,
   url: `${CANONICAL_ORIGIN}/`,
   email: COMPANY.contactEmail,
-  foundingDate: '2022',
+  foundingDate: COMPANY.incorporationDate,
   areaServed: 'GB',
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'UK Companies House Registration Number',
+    value: COMPANY.companyNumber,
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: COMPANY.registeredOffice,
+    addressLocality: 'London',
+    addressRegion: 'Greater London',
+    postalCode: 'E13 8HJ',
+    addressCountry: COMPANY.registeredCountry,
+  },
   logo: {
     '@type': 'ImageObject',
     url: `${CANONICAL_ORIGIN}/android-chrome-512x512.png`,
@@ -172,6 +186,7 @@ const ORGANIZATION_NODE = {
   contactPoint: {
     '@type': 'ContactPoint',
     email: COMPANY.contactEmail,
+    telephone: COMPANY.contactPhone,
     contactType: 'sales',
     availableLanguage: ['English'],
   },

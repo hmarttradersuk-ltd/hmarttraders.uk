@@ -2,6 +2,12 @@
 
 > UK-registered limited company delivering custom software engineering, native and cross-platform mobile applications, commercial digital products, Shopify storefronts, B2B supplier portals, and API automation. Serving customers since 2022.
 
+- Legal Name: H Mart Traders Limited
+- Company Registration Number: 14199456 (UK Companies House)
+- Company Type: Private Limited Company
+- Incorporated: 27 June 2022
+- Registered Office: 414 Barking Road, London, England, E13 8HJ
+- Official Website: https://hmarttraders.uk (also https://www.hmarttraders.uk)
 - Canonical Website: https://hmarttraders.uk/
 - Contact Email: inquiry@hmarttraders.uk
 - Support Hours: Monday - Friday, 09:00 - 18:00 GMT / BST
