@@ -731,7 +731,7 @@ export function SectionScrollZoom({
 
     const resetToNatural = () => {
       if (isAtRest) return;
-      frame.style.transform = 'scale3d(1, 1, 1)';
+      frame.style.transform = 'translate3d(0, 0, 0)';
       isAtRest = true;
     };
 
@@ -786,7 +786,12 @@ export function SectionScrollZoom({
         return;
       }
 
-      frame.style.transform = `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
+      // Translate-only (no scale): a fractional scale3d() on a text-bearing
+      // layer forces the browser to rasterize text at 1x and then resample it,
+      // which renders glyphs blurry/jagged. A pure translate keeps motion while
+      // leaving text rasterized crisply at native resolution.
+      const translateY = (1 - bell) * 12 * heroGate;
+      frame.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0)`;
       isAtRest = false;
     };
 
@@ -827,7 +832,7 @@ export function SectionScrollZoom({
       mq?.removeEventListener?.('change', onMotionChange);
       io?.disconnect();
       unsubscribe();
-      frame.style.transform = 'scale3d(1, 1, 1)';
+      frame.style.transform = 'translate3d(0, 0, 0)';
     };
   }, []);
 
@@ -836,7 +841,7 @@ export function SectionScrollZoom({
       <div
         ref={frameRef}
         className="hmart-scroll-zoom-frame will-change-transform origin-center"
-        style={{ transform: 'scale3d(1, 1, 1)' }}
+        style={{ transform: 'translate3d(0, 0, 0)' }}
       >
         {children}
       </div>

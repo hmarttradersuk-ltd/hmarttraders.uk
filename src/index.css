@@ -22,6 +22,35 @@
     color: #ffffff;
     background-color: #E84A1A;
   }
+
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid #E84A1A;
+    outline-offset: 2px;
+  }
+
+  section[id],
+  [id='main-content'] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* Keyboard "Skip to content" link */
+.hmart-skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #E84A1A;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 0.15s ease;
+}
+
+.hmart-skip-link:focus {
+  top: 1rem;
 }
 
 html.lenis,
