@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Clock, Globe2, Mail, Phone } from 'lucide-react';
 import { COMPANY } from '../data/company';
+import { submitContact } from '../lib/contactSubmit';
 import { ScrollReveal, SectionScrollZoom, SkewUpReveal } from './ScrollMotion';
 
 const PROJECT_TYPES = [
@@ -91,38 +92,22 @@ export function ConsultationSection() {
     if (!validate()) return;
     setSubmitting(true);
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          fullName: form.fullName,
-          companyName: form.companyName,
-          designation: form.designation,
-          email: form.email,
-          selectedTypes: form.selectedTypes,
-          budget: form.budget,
-          brief: form.brief,
-          website,
-        }),
+      const result = await submitContact({
+        fullName: form.fullName,
+        companyName: form.companyName,
+        designation: form.designation,
+        email: form.email,
+        selectedTypes: form.selectedTypes,
+        budget: form.budget,
+        brief: form.brief,
+        website,
       });
-      let payload: { ok?: boolean; ref?: string; error?: string } = {};
-      try {
-        payload = (await response.json()) as typeof payload;
-      } catch {
-        payload = {};
+      // Only show success after the API confirms the email was accepted.
+      if (result.ok) {
+        setSubmittedRef(result.ref);
+      } else {
+        setSubmitError(result.error);
       }
-      if (!response.ok || !payload.ok) {
-        setSubmitError(
-          payload.error ||
-            'We could not send your message right now. Please email us directly at inquiry@hmarttraders.uk.',
-        );
-        return;
-      }
-      setSubmittedRef(payload.ref || `HMT-${String(Date.now()).slice(-6)}`);
-    } catch {
-      setSubmitError(
-        'Network error — we could not send your message. Please check your connection and try again, or email inquiry@hmarttraders.uk.',
-      );
     } finally {
       setSubmitting(false);
     }
