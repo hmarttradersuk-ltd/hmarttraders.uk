@@ -182,7 +182,7 @@ export function HeroScrollTrack({
     if (!track || !frame) return;
 
     if (prefersReducedMotion()) {
-      frame.style.transform = 'scale3d(1, 1, 1)';
+      frame.style.transform = 'translate3d(0, 0, 0)';
       frame.style.opacity = '1';
       return;
     }
@@ -214,11 +214,12 @@ export function HeroScrollTrack({
           ? Math.min(1, Math.max(0, (vh * 0.35 - rect.bottom) / Math.max(220, vh * 0.45)))
           : 0;
 
-      const scale = 0.94 + easedEnter * 0.06 - exitProgress * 0.035;
-      const translateY = (1 - easedEnter) * 12;
+      // Translate-only (no scale): keeps hero text rasterized at native
+      // resolution so it stays crisp on high-DPI/4K screens.
+      const translateY = (1 - easedEnter) * 12 + exitProgress * 8;
       const opacity = 1 - exitProgress * 0.22;
 
-      frame.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
+      frame.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0)`;
       frame.style.opacity = opacity.toFixed(3);
     };
 
@@ -235,7 +236,7 @@ export function HeroScrollTrack({
       <div
         ref={frameRef}
         className={`will-change-transform origin-center ${className}`}
-        style={{ transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)', opacity: 1 }}
+        style={{ transform: 'translate3d(0, 0, 0)', opacity: 1 }}
       >
         {children}
       </div>
@@ -672,8 +673,8 @@ export function ConvergingCardGrid({
         const offset = CARD_OFFSETS[index % CARD_OFFSETS.length];
         const x = offset.xPct * remain;
         const y = offset.yPct * remain;
-        const scale = 0.9 + eased * 0.1;
-        node.style.transform = `translate3d(${x.toFixed(2)}%, ${y.toFixed(2)}%, 0) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
+        // Translate-only convergence (no scale) so card text stays crisp.
+        node.style.transform = `translate3d(${x.toFixed(2)}%, ${y.toFixed(2)}%, 0)`;
       });
     };
 

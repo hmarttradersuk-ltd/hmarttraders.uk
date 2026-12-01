@@ -93,17 +93,17 @@ html.lenis body {
 
 .hmart-reveal-zoom-in {
   opacity: 0;
-  transform: translate3d(0, 22px, 0) scale3d(0.95, 0.95, 1);
+  transform: translate3d(0, 22px, 0);
 }
 
 .hmart-reveal-zoom-out-settle {
   opacity: 0;
-  transform: translate3d(0, 12px, 0) scale3d(1.035, 1.035, 1);
+  transform: translate3d(0, 12px, 0);
 }
 
 .hmart-reveal[data-revealed='true'] {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  transform: translate3d(0, 0, 0);
 }
 
 /* Capabilities marquee */
