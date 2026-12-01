@@ -712,7 +712,7 @@ export function SoftwareDevShowcase({ onNavigateSection }: SoftwareDevShowcasePr
       className="py-12 lg:py-16 border-t border-neutral-800 bg-[#141518] text-white overflow-x-clip"
     >
       <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
         {/* Top Editorial Header & Transformation Controls */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-6 border-b border-neutral-800">
           <div className="lg:col-span-7">

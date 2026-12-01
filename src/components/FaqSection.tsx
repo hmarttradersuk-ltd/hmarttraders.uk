@@ -39,7 +39,7 @@ export function FaqSection({ onNavigateSection }: FaqSectionProps) {
       className="py-20 lg:py-24 border-t border-neutral-200 bg-white overflow-x-clip"
     >
       <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Intro Column */}
           <div className="lg:col-span-5">

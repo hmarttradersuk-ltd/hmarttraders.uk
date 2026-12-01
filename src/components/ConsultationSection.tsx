@@ -100,7 +100,7 @@ export function ConsultationSection() {
       className="py-20 lg:py-28 border-t border-neutral-800 bg-[#141518] text-white overflow-x-clip"
     >
       <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Direct Engineering Contact, Agency Focus & Hours */}
           <div className="lg:col-span-5 space-y-8">

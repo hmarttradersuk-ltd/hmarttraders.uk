@@ -188,9 +188,7 @@ function VideoEditorPhone({ isAnimating }: { isAnimating: boolean }) {
               <div
                 className="w-24 h-12 rounded-lg border border-[#E84A1A]/70 bg-[#141518]/80 flex items-center justify-center shadow-lg transition-transform duration-500"
                 style={{
-                  transform: running
-                    ? `scale(${1 + ((frameTick % 12) * 0.008).toFixed(3)})`
-                    : 'scale(1)',
+                  transform: 'scale(1)',
                 }}
               >
                 <div className="text-center">
@@ -742,7 +740,7 @@ export function MobileAppShowcase({ onNavigateSection }: MobileAppShowcaseProps)
       className="pt-20 lg:pt-28 pb-20 lg:pb-28 border-t border-neutral-200 bg-white overflow-x-clip"
     >
       <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
         {/* Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 border-b border-neutral-200">
           <div className="lg:col-span-8">

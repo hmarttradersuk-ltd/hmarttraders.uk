@@ -147,7 +147,7 @@ export function Header({ onNavigateSection, forceSolid = false }: HeaderProps) {
           style={{ opacity: 0 }}
         />
       </div>
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 lg:gap-8">
+      <div className="relative max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 lg:gap-8">
         {/* Zone 1: Full Brand Lockup */}
         <a
           href="/"

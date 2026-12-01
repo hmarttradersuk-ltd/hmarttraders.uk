@@ -86,7 +86,7 @@ export function ProcessSection({ onNavigateSection }: ProcessSectionProps) {
       id="process"
       className="py-20 lg:py-24 border-t border-neutral-800 bg-[#141518] text-white"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-wide text-[#E84A1A]">

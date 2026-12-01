@@ -393,7 +393,7 @@ export function ServicePreviews({ onNavigateSection }: ServicePreviewsProps) {
         className="py-20 lg:py-24 border-t border-neutral-200 bg-white text-[#141518] overflow-x-clip"
       >
         <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-wide text-[#E84A1A]">
               Product Demonstration 01 · Mobile Ordering &amp; Dispatch Preview
@@ -606,7 +606,7 @@ export function ServicePreviews({ onNavigateSection }: ServicePreviewsProps) {
         className="py-20 lg:py-24 border-t border-neutral-800 bg-[#141518] text-white overflow-x-clip"
       >
         <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-wide text-[#E84A1A]">
               Product Demonstration 02 · Plugins &amp; Extension Performance Preview
@@ -742,7 +742,7 @@ export function ServicePreviews({ onNavigateSection }: ServicePreviewsProps) {
         className="py-20 lg:py-24 border-t border-neutral-200 bg-white text-[#141518] overflow-x-clip"
       >
         <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-wide text-[#E84A1A]">
               Product Demonstration 03 · B2B Supplier Workflow Preview
@@ -863,7 +863,7 @@ export function ServicePreviews({ onNavigateSection }: ServicePreviewsProps) {
         className="py-20 lg:py-24 border-t border-neutral-800 bg-[#141518] text-white overflow-x-clip"
       >
         <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-wide text-[#E84A1A]">
               Product Demonstration 04 · E-Commerce Workbench Preview
@@ -1123,7 +1123,7 @@ export function ServicePreviews({ onNavigateSection }: ServicePreviewsProps) {
         className="py-20 lg:py-24 border-t border-neutral-200 bg-white text-[#141518] overflow-x-clip"
       >
         <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-wide text-[#E84A1A]">
               Product Demonstration 05 · Shopify Storefront Theme Preview
@@ -1289,7 +1289,7 @@ export function ServicePreviews({ onNavigateSection }: ServicePreviewsProps) {
         className="py-20 lg:py-24 border-t border-neutral-800 bg-[#141518] text-white overflow-x-clip"
       >
         <SectionScrollZoom>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-wide text-[#E84A1A]">
               Product Demonstration 06 · Marketplace Automation Preview

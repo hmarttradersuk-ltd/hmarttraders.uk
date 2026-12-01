@@ -36,7 +36,7 @@ export function GuidePage({
 
   return (
     <section className="py-14 lg:py-20 bg-white flex-1">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8">
         {/* Top Return Bar */}
         <div className="pb-8 border-b border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <button

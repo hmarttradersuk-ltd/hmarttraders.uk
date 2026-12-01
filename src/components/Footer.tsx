@@ -52,7 +52,7 @@ export function Footer({
     <footer className="bg-[#0F1013] text-neutral-300 border-t border-neutral-200">
       {/* Top Direct Engineering CTA Strip (compact white background) */}
       <div className="bg-white border-b border-neutral-200">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#141518]">
             Need custom software, mobile applications, or digital products?
           </h2>
@@ -74,7 +74,7 @@ export function Footer({
       </div>
 
       {/* Main Multi-Column Navigation */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-14 pb-12">
+      <div className="max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-6 lg:px-8 pt-14 pb-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-800/90">
           {/* Column 1: Brand & Company Identity */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-5">
