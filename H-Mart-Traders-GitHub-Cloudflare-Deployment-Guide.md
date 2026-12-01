@@ -5,8 +5,16 @@
 **Repository:** https://github.com/hmarttradersuk-ltd/hmarttraders.uk
 **Official inquiries email:** `inquiry@hmarttraders.uk`
 
-> Status: **GitHub push complete; Cloudflare Pages deploy pending credentials.**
+> Status: **GitHub push complete; Cloudflare Pages deployed to `*.pages.dev`; custom domain NOT yet serving (HTTP 521 — needs DNS approval).**
 > [VERIFIED] = confirmed by checks. [PENDING] = awaiting your credentials/approval.
+
+### Deployment record [VERIFIED]
+- Pages project: `hmarttraders-uk`
+- Deployment ID: `d6f2c407-330f-4170-9183-9dc16bbea712`
+- Deployment URL: https://d6f2c407.hmarttraders-uk.pages.dev
+- Production alias: https://hmarttraders-uk.pages.dev (all routes 200; headers active)
+- Git commit deployed: `a0a54a5`
+- Custom domain `hmarttraders.uk`: **not attached to Pages**; apex returns **521** (origin down). Attachment requires a DNS record change → **approval required**.
 
 ---
 
